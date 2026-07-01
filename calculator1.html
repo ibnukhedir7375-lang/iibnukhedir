@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="calculator1.css">
+</head>
+<body>
+
+    <h1>Simple Calculator</h1>
+    <div class="container">
+        <input onchange="changeHandler(event)" id="input" type="text">
+
+        <div class="buttoncontainer">
+            <button onclick="displayToInput('+')">+</button>
+            <button onclick="displayToInput(7)">7</button>
+            <button onclick="displayToInput(8)">8</button>
+            <button onclick="displayToInput(9)">9</button>
+            <button onclick="displayToInput('-')">-</button>
+            <button onclick="displayToInput(4)">4</button>
+            <button onclick="displayToInput(5)">5</button>
+            <button onclick="displayToInput(6)">6</button>
+            <button onclick="displayToInput('*')">*</button>
+            <button onclick="displayToInput(1)">1</button>
+            <button onclick="displayToInput(2)">2</button>
+            <button onclick="displayToInput(3)">3</button>
+            <button onclick="displayToInput('/')">/</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="clearField()">C</button>
+            <button onclick="displayToInput(0)">0</button>
+            <button onclick="backSpace()">X</button>
+            
+
+
+            
+        </div>
+    </div>
+    <script>
+        const input=document.getElementById("input");
+        let  displayInput="";
+        let inputKey="";
+        let result;
+        const displayToInput=(key)=>{
+            displayInput=displayInput+key;
+            input.value=displayInput;
+           // console.log(displayInput);
+            changeHandler();
+        }
+
+        const changeHandler=(event)=>{
+        
+            inputkey=inputKey+event.target.value;
+            console.log(inputKey);
+            return inputKey;
+            
+        }
+
+        const calculate=()=>{
+            result=eval(displayInput);
+            console.log(result);
+            input.value=result;
+            inputKey="";
+            displayInput="";
+        }
+        const clearField=()=>{
+            input.value="";
+        }
+        const backSpace=()=>{
+
+        }
+    </script>
+</body>
+</html>
